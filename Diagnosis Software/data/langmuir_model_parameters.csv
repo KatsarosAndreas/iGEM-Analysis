@@ -1,0 +1,4 @@
+"Parameter","Value","Description"
+"a_max_signal",10445.0001144409,"Maximum signal intensity at saturation"
+"b_half_saturation",27.510074290465,"Concentration at half-maximum binding"
+"d_background",0,"Background signal intensity"

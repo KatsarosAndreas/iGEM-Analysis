@@ -1,0 +1,63 @@
+#############################################
+# PyMOL: show REC/NUC lobes + crRNA/target
+# Assumes object name: cluster2_1_best
+# Guide chain: B   Target chain: C
+#############################################
+
+# --- OPTION A: quick half-split for REC / NUC  ---
+# Determine protein residue span first (optional):
+# iterate cluster2_1_best and polymer.protein, print(chain, resi)
+# Here we split roughly in half; adjust OPTION B if you know exact ranges.
+
+# REC_lobe = residues 1-576, NUC_lobe = residues 577-1152 (adjust if needed)
+select REC_lobe, cluster2_1_best and polymer.protein and resi 1-576
+select NUC_lobe, cluster2_1_best and polymer.protein and resi 577-1252
+
+
+# select REC_lobe, cluster2_1_best and polymer.protein and resi 10-430
+# select NUC_lobe, cluster2_1_best and polymer.protein and resi 431-1152
+# (Uncomment & edit the lines above to use exact ranges)
+
+# color the lobes: REC = yellow, NUC = blue
+color yellow, REC_lobe
+color blue,   NUC_lobe
+
+# show protein context
+show cartoon, cluster2_1_best and polymer.protein
+show surface, REC_lobe
+show surface, NUC_lobe
+set surface_quality, 1
+set transparency, 0.20, REC_lobe
+set transparency, 0.20, NUC_lobe
+
+#  select & color RNAs 
+select guideRNA,  cluster2_1_best and chain B and (resn A+U+C+G)
+select targetRNA, cluster2_1_best and chain C and (resn A+U+C+G)
+color red,   guideRNA
+color green, targetRNA
+
+# show RNAs as sticks + phosphate spheres for clarity
+hide lines, guideRNA
+hide lines, targetRNA
+show sticks, guideRNA
+show sticks, targetRNA
+show spheres, guideRNA and name P
+show spheres, targetRNA and name P
+
+
+# QUICK CONTACT METRICS (prints counts when each selection is created)
+
+select guide_target_contacts, guideRNA within 3.5 of targetRNA
+select prot_guide_contacts, cluster2_1_best and polymer.protein within 4.0 of guideRNA
+
+select gt_Hpartners, (guideRNA and elem N+O) within 3.5 of (targetRNA and elem N+O)
+select pg_Hpartners, (cluster2_1_best and polymer.protein and elem N+O) within 3.5 of (guideRNA and elem N+O)
+
+# Create target-only copy and print SASA values
+create target_only, cluster2_1_best and chain C
+get_area target_only
+get_area cluster2_1_best and chain C
+
+# Residue-level contacting guide residues (prints resi/resn lines)
+select guide_contact_res, byres (cluster2_1_best and chain B and (resn A+U+C+G) within 3.5 of (cluster2_1_best and chain C and (resn A+U+C+G)))
+iterate guide_contact_res, print("resi=%s resn=%s" % (resi, resn))

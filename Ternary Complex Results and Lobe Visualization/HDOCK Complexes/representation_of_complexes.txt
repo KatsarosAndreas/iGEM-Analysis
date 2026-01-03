@@ -1,0 +1,47 @@
+select targetRNA, cluster2_1_best and chain C and (resn A+U+C+G)
+select guideRNA,  cluster2_1_best and chain B and (resn A+U+C+G)
+set_color target_orange, [1.0,0.55,0.0]
+color target_orange, targetRNA
+color cyan,  guideRNA
+show sticks, guideRNA
+show sticks, targetRNA
+
+# 1) create selections (prints atom counts for each selection)
+select protein,     cluster2_1_best and polymer.protein
+select guideRNA,    cluster2_1_best and chain B and (resn A+U+C+G)
+select targetRNA,   cluster2_1_best and chain C and (resn A+U+C+G)
+
+# 2) contact selections (these selects print counts -> use as contact proxies) ---
+select guide_target_contacts, guideRNA within 3.5 of targetRNA
+select prot_guide_contacts,  protein within 4.0 of guideRNA
+
+# After running the two lines above, PyMOL prints:
+# "Selector: selection 'guide_target_contacts' defined with <N> atoms."
+# "Selector: selection 'prot_guide_contacts' defined with <M> atoms."
+# Use those two numbers as the Guide-Target and Protein-Guide contact counts.
+
+#3) potential H-bond partner atom selections (N/O atoms near each other) ---
+select gt_Hpartners, (guideRNA and elem N+O) within 3.5 of (targetRNA and elem N+O)
+select pg_Hpartners, (protein and elem N+O) within 3.5 of (guideRNA and elem N+O)
+
+# 4) compute SASA (surface area) for target RNA: create isolated copy then get areas ---
+create target_only, cluster2_1_best and chain C
+# 'create' prints the number of atoms too (useful confirmation)
+
+# compute area of the isolated target (SASA alone) - get_area prints the numeric area
+get_area target_only
+
+
+# compute area of the target when in the complex
+get_area cluster2_1_best and chain C
+
+
+# The buried surface area = (target_only area) - (target_in_complex area).
+# You can compute that subtraction manually from the two printed numbers.
+
+# make a by-residue selection of guide residues that touch the target
+select guide_contact_res, byres (cluster2_1_best and chain B and (resn A+U+C+G) within 3.5 of (cluster2_1_best and chain C and (resn A+U+C+G)))
+
+# print the residue numbers and names for those contacting guide residues
+iterate guide_contact_res, print("resi=%s resn=%s" % (resi, resn))
+

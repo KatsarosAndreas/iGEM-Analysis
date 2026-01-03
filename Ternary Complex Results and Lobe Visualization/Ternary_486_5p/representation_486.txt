@@ -1,0 +1,7 @@
+select targetRNA, 486-5p_1_best and chain C and (resn A+U+C+G)
+select guideRNA,  486-5p_1_best and chain B and (resn A+U+C+G)
+set_color target_orange, [1.0,0.55,0.0]
+color target_orange, targetRNA
+color cyan,  guideRNA
+show sticks, guideRNA
+show sticks, targetRNA

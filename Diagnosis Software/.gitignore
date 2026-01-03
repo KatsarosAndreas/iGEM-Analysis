@@ -1,0 +1,40 @@
+# Large data files not included in repository
+data/GPL21572-124634.xlsx
+data/GSE134358_series_matrix.xlsx
+data/miRNA-4_0-st-v1.cdf
+data/miRNA-4_0-st-v1.psi
+data/CEL_Files/
+
+# Large generated data files
+data/miRNA_probeset_intensities.csv
+data/human_miRNA_intensities.csv
+data/human_miRNA_concentrations_pM.csv
+data/human_miRNA_currents_uA.csv
+data/human_miRNA_concentrations.csv
+data/human_miRNA_binary_labeled.csv
+data/human_miRNA_currents_uA_sepsis_SOFA.csv
+data/human_miRNA_currents_uA_gram_negative.csv
+
+# Keep only small essential files and models
+!data/*model*.pkl
+!data/*scaler*.pkl
+!data/*config*.json
+!data/sample_mapping_reference.csv
+!data/amperometry_scaling_reference.csv
+!data/langmuir_model_parameters.csv
+!data/human_miRNA_mapping.csv
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db

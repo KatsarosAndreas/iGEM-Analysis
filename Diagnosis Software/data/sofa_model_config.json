@@ -1,0 +1,31 @@
+{
+  "hidden_layer_sizes": [
+    100
+  ],
+  "alpha": 0.01,
+  "learning_rate_init": 0.01,
+  "max_iter": 1000,
+  "random_state": 42,
+  "solver": "adam",
+  "activation": "relu",
+  "num_classes": 17,
+  "class_labels": [
+    1,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    24
+  ]
+}
